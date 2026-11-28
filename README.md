@@ -218,8 +218,48 @@ This should open up a browser tab with the MCP Inspector UI. Follow these steps 
 The MCP server is now ready and we can move to the client implementation.
 
 ## 3 Extending a Spring AI-based chat-client with MCP (30m)
+Do this in a new terminal window. Please ensure the MCP server application is running in its own terminal window.
 
 ### 3.1 Testing an existing chat-client application without MCP
+
+#### 3.1.1 Shell into the VM
+```
+multipass shell mcp-demo
+```
+
+#### 3.1.1 Clone an existing Spring AI chat-client application
+```
+git clone https://github.com/pushkarnk/spring-ai-chatclient.git && cd spring-ai-chatclient
+```
+
+#### 3.1.2 Update the LLM configuration
+Run `qwen3 status` and note the `openai-endpoint` and `model.name`:
+```
+$ qwen3 status
+engine: cpu
+services:
+    server: active
+    server-webui: active
+entrypoints:
+    openai:
+        url: http://127.0.0.1:8338/v1
+    webui:
+        url: http://127.0.0.1:8339
+model:
+    name: qwen3-8b
+```
+
+Open `src/main/resources/application.properties` and update the following properties:
+1. Change `spring.ai.openai.base-url` to the `openai.url` value above (please omit the `/v1`):
+   ```
+   spring.ai.openai.base-url=http://127.0.0.1:8338
+   ```
+2. Change `spring.ai.openai.chat.options.model` to the `model.name` value above:
+   ```
+   spring.ai.openai.chat.options.model=qwen3-8b
+   ```
+
+
 
 ### 3.2 Extending the chat-client to include MCP
 
