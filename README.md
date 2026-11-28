@@ -258,9 +258,87 @@ Open `src/main/resources/application.properties` and update the following proper
    ```
    spring.ai.openai.chat.options.model=qwen3-8b
    ```
+#### 3.1.3 Run the chat-client without MCP
+Build the chat-client application:
+```
+./gradlew build
+```
 
+Next, run the application:
+```
+java -jar ./build/libs/demo-0.0.1-SNAPSHOT.jar
+```
 
+Now, on the host, access the application in the browser using `http://[ip-address]:8080`. In the question-box, enter a question  like:
+```
+How many INR are 100 USD?
+```
+If you are running the Spring AI application and LLM in a VM, this could take a few minutes to return a response. The response is going to be factually wrong because qwen3
+does not know the latest conversion rate. And that is why we want to augment the chat-client with an tool-callback to our MCP server.
 
 ### 3.2 Extending the chat-client to include MCP
+Let us now configure the MCP server in the chat-client application and also modify the latter to make tool-callbacks.
+
+#### 3.2.1 Configure the MCP server
+Append the following line to `src/main/resources/application.properties`:
+```
+spring.ai.mcp.client.streamable-http.connections.currency.url=http://localhost:9090
+```
+
+#### 3.2.2 Add MCP client dependency
+Add the following dependency to the `dependencies` block in `build.gradle`:
+```
+implementation 'org.springframework.ai:spring-ai-starter-mcp-client'
+```
+
+#### 3.2.3 Provide a ToolCallbackProvider to the ChatClient
+Update `src/main/java/demo/chatclient/DemoChatService.java` to the following code:
+```
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.tool.ToolCallbackProvider;
+import org.springframework.stereotype.Service;
+
+@Service
+public class DemoChatService implements DemoChatClient {
+
+    private final ChatClient chatClient;
+
+    public DemoChatService(ChatClient.Builder chatClientBuilder,
+                    ToolCallbackProvider mcpToolCallbackProvider) {
+        this.chatClient = chatClientBuilder
+                .defaultToolCallbacks(mcpToolCallbackProvider)
+                .build();
+    }
+
+    @SuppressWarnings("null")
+    @Override
+    public Answer askQuestion(Question question) {
+        var response = chatClient.prompt()
+            .user(question.question())
+            .call()
+            .content();
+        return new Answer(response);
+    }
+}
+```
 
 ### 3.3 Testing the chat-client with MCP
+Once again, build the chat-client application:
+```
+./gradlew build
+```
+
+And run the application:
+```
+java -jar ./build/libs/demo-0.0.1-SNAPSHOT.jar
+```
+
+Access the application in the browser using `http://[ip-address]:8080`. And ask the same question:
+```
+How many INR are 100 USD?
+```
+
+This can again take a few minutes if you are running this demo in a VM. But, the response this time is to-the-point
+and using a very recent conversion rate. That's because the LLM invoked our currency conversion MCP server.
+
+## 4 Further reading
