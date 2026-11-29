@@ -2,8 +2,17 @@
 
 ## 1 Setup installations (30m)
 ### 1.1 Ubuntu (bare-metal)
-#### 1.1.1 node and npm
-#### 1.1.2 OpenJDK 21
+#### 1.1.1 Install node and npm
+```
+sudo apt update
+sudo apt install -y nodejs npm
+```
+#### 1.1.2 Install openjdk-21
+```
+sudo apt install openjdk-21-jdk-headless -y
+```
+
+Next, jump to [snap installation](#13-install-the-needed-snaps) section.
 
 ### 1.2 Debian (bare-metal)
 #### 1.2.1 Install snapd
@@ -12,8 +21,14 @@ Install snapd using instructions [here](https://snapcraft.io/docs/tutorials/inst
 sudo apt update
 sudo apt install snapd
 ```
-#### 1.2.2 node and npm
-#### 1.2.3 OpenJDK 21
+#### 1.2.2 Install node and npm
+```
+sudo apt install -y nodejs npm
+```
+#### 1.2.3 Install openjdk-21
+```
+sudo apt install -y nodejs npm
+```
 
 ### 1.3 Fedora/RHEL (bare-metal)
 #### 1.3.1 Install snapd
@@ -23,8 +38,15 @@ sudo ln -s /var/lib/snapd/snap /snap
 export PATH=$PATH:/snap/bin
 ```
 #### 1.2.2 node and npm
+```
+sudo dnf install -y nodejs npm
+```
 #### 1.2.3 OpenJDK 21
-
+```
+sudo dnf install adoptium-temurin-java-repository
+sudo fedora-third-party enable
+sudo dnf install temurin-21-jdk
+```
 ### 1.4 Windows (Ubuntu VM)
 #### 1.4.1 node and npm
 
@@ -49,7 +71,7 @@ multipass launch 26.04 --cpus 4 --memory 10G --disk 36G --name mcp-demo
 multipass shell mcp-demo
 ```
 
-### 1.3 Installing the qwen3 and devpack-for-spring snaps
+### 1.3 Install the needed snaps
 
 #### 1.3.3 Install devpack-for-spring
 ```
