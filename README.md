@@ -398,3 +398,7 @@ This can again take a few minutes if you are running this demo in a VM. But, the
 and using a very recent conversion rate. That's because the LLM invoked our currency conversion MCP server.
 
 ## 4 Further reading
+- [What is MCP?](https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro)
+- [Tutorial: Implementing an MCP server using Spring AI](https://ubuntu.com/developers/docs/tutorials/java-advanced/spring-ai/springai-mcp-server/)
+- [Tutorial: Using an MCP server with an LLM chat-client](https://ubuntu.com/developers/docs/tutorials/java-advanced/spring-ai/springai-mcp-use/#springai-mcp-use)
+- [Model Context Protocol - Spring AI Reference](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html)
