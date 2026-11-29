@@ -33,7 +33,10 @@ Install snapd using instructions [here](https://snapcraft.io/docs/tutorials/inst
 ```
 sudo apt update
 sudo apt install snapd
+export PATH=$PATH:/snap/bin
 ```
+Log out and back in.
+
 #### 1.2.2 Install node and npm
 ```
 sudo snap install node --classic --channel=22/stable
@@ -125,7 +128,7 @@ Install the Qwen3 inference snap. The installation may take a few minutes.
 ```
 sudo snap install qwen3
 ```
-The qwen3 endpoint should be available immediately after install. Check with this command:
+You may check qwen3's status with this command:
 ```
 qwen3 status
 ```
@@ -145,12 +148,12 @@ model:
     name: qwen3-8b
 ```
 
-Also, ensure that the model is loaded by issuing:
+Also, this curl command helps ensure that the model is loaded:
 ```
 curl -s http://127.0.0.1:8338/v1/models
 ```
 This should not report an `unavailable_error`. In practice it takes a minute or two to load the model. Retry the `curl` command until you
-stop getting the `unavailable_error`.
+stop getting the `unavailable_error`. You cannot proceed if you see the `unavaible_error`.
 
 ## 2 Implementing an MCP server (20m)
 
