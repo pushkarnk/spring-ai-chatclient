@@ -299,7 +299,7 @@ git clone https://github.com/pushkarnk/spring-ai-chatclient.git && cd spring-ai-
 ```
 
 #### 3.1.3 Update the LLM configuration
-Run `qwen3 status` and note the `entrypoints.openai.endpoint` and `model.name`:
+Run `qwen3 status` and note the `entrypoints.openai.url` and `model.name`:
 ```
 $ qwen3 status
 engine: cpu
