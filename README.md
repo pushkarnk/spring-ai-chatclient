@@ -1,6 +1,6 @@
 # Workshop: Building MCP Applications with Spring AI
 
-## 1 Setup installations (30m)
+## 1 Setup installations (Before the workshop)
 This section has detailed setup instructions for Ubuntu, Debian, Fedora, Windows and macOS. For the Linux flavors, it is recommended that this demo be implemented on bare-metal. With bare metal the local LLM is likely to use the available GPU. For Windows and macOS, an Ubuntu VM (`multipass`) should be used.
 
 Resource requirements (from your laptop):
@@ -11,10 +11,12 @@ Resource requirements (from your laptop):
 - A GPU is good-to-have if you are running on bare-metal, but not a necessity
 
 ### 1.1 Ubuntu (bare-metal)
+These instructions are for Ubuntu versions 22.04 and above.
+
 #### 1.1.1 Install node and npm
 The MCP Inspector needs nodejs 22 and above:
 ```
-snap install node --classic --channel=22/stable
+sudo snap install node --classic --channel=22/stable
 ```
 
 #### 1.1.2 Install openjdk-21
@@ -25,6 +27,7 @@ sudo apt update && sudo apt install openjdk-21-jdk-headless -y
 Next, jump to [snap installation](#16-install-the-needed-snaps) section.
 
 ### 1.2 Debian (bare-metal)
+These instructions are for Debian versions 13 and above.
 #### 1.2.1 Install snapd
 Install snapd using instructions [here](https://snapcraft.io/docs/tutorials/install-the-daemon/debian/#tutorials-install-the-daemon-debian).
 ```
@@ -33,7 +36,7 @@ sudo apt install snapd
 ```
 #### 1.2.2 Install node and npm
 ```
-snap install node --classic --channel=22/stable
+sudo snap install node --classic --channel=22/stable
 ```
 #### 1.2.3 Install openjdk-21
 ```
@@ -41,7 +44,7 @@ sudo apt install -y openjdk-21-jdk-headless
 ```
 Jump to [snap installation](#16-install-the-needed-snaps) section.
 
-### 1.3 Fedora/RHEL (bare-metal)
+### 1.3 Fedora (bare-metal)
 #### 1.3.1 Install snapd
 ```
 sudo dnf install snapd
@@ -50,7 +53,7 @@ export PATH=$PATH:/snap/bin
 ```
 #### 1.3.2 Install node and npm
 ```
-snap install node --classic --channel=22/stable
+sudo snap install node --classic --channel=22/stable
 ```
 #### 1.3.3 Install OpenJDK 21
 ```
@@ -67,7 +70,7 @@ Please ensure you install nodejs 22+.
 winget install OpenJS.NodeJS.LTS
 ```
 #### 1.4.2 Install multipass
-Download [multipass-1.17.1+win-win64.msi](https://github.com/canonical/multipass/releases/download/v1.17.2/multipass-1.17.2+win-win64.msi) from the Multipass [releases page](https://github.com/canonical/multipass/releases/latest). Run the installer (administrator rights required). Open a new terminal afterwards, so that multipass is on your PATH.
+Download [multipass-1.17.2+win-win64.msi](https://github.com/canonical/multipass/releases/download/v1.17.2/multipass-1.17.2+win-win64.msi) from the Multipass [releases page](https://github.com/canonical/multipass/releases/latest). Run the installer (administrator rights required). Open a new terminal afterwards, so that multipass is on your PATH.
 
 Then launch a `multipass` Ubuntu 26.04 VM:
 ```
@@ -92,7 +95,7 @@ Please ensure you install nodejs 22+.
 brew install node
 ```
 #### 1.5.2 Install multipass
-Download [multipass-1.17.1+mac-Darwin.pkg](https://github.com/canonical/multipass/releases/download/v1.17.2/multipass-1.17.2+mac-Darwin.pkg) from the Multipass [releases page](https://github.com/canonical/multipass/releases/latest) and run the installer package.
+Download [multipass-1.17.2+mac-Darwin.pkg](https://github.com/canonical/multipass/releases/download/v1.17.2/multipass-1.17.2+mac-Darwin.pkg) from the Multipass [releases page](https://github.com/canonical/multipass/releases/latest) and run the installer package.
 
 Then launch a `multipass` Ubuntu 26.04 VM:
 ```
@@ -146,7 +149,8 @@ Also, ensure that the model is loaded by issuing:
 ```
 curl -s http://127.0.0.1:8338/v1/models
 ```
-This should not report an `unavailable_error`.
+This should not report an `unavailable_error`. In practice it takes a minute or two to load the model. Retry the `curl` command until you
+stop getting the `unavailable_error`.
 
 ## 2 Implementing an MCP server (20m)
 
@@ -245,7 +249,7 @@ Run the application using gradle:
    ```
  - If you are running on bare-metal, please use the loopback IPv4 address `127.0.0.1`
 
-#### 2.3.2 Test using MCP Inspector
+#### 2.3.3 Test using MCP Inspector
 In a new terminal on your **host**, issue the following command:
 ```
 npx @modelcontextprotocol/inspector
@@ -309,7 +313,7 @@ model:
 ```
 
 Open `src/main/resources/application.properties` and update the following properties:
-1. Change `spring.ai.openai.base-url` to the `openai.url` value above (please omit the `/v1`):
+1. Change `spring.ai.openai.base-url` to the `entrypoints.openai.url` value above (please omit the `/v1`):
    ```
    spring.ai.openai.base-url=http://127.0.0.1:8338
    ```
@@ -317,10 +321,10 @@ Open `src/main/resources/application.properties` and update the following proper
    ```
    spring.ai.openai.chat.options.model=qwen3-8b
    ```
-#### 3.1.3 Run the chat-client without MCP
+#### 3.1.4 Run the chat-client without MCP
 Build the chat-client application:
 ```
-./gradlew build
+./gradlew build -x test
 ```
 
 Next, run the application:
@@ -386,7 +390,7 @@ public class DemoChatService implements DemoChatClient {
 ### 3.3 Testing the chat-client with MCP
 Once again, build the chat-client application:
 ```
-./gradlew build
+./gradlew build -x test
 ```
 
 And run the application:
