@@ -153,7 +153,7 @@ Also, this curl command helps ensure that the model is loaded:
 curl -s http://127.0.0.1:8338/v1/models
 ```
 This should not report an `unavailable_error`. In practice it takes a minute or two to load the model. Retry the `curl` command until you
-stop getting the `unavailable_error`. You cannot proceed if you see the `unavaible_error`.
+stop getting the `unavailable_error`. You cannot proceed if you see the `unavailable_error`.
 
 ## 2 Implementing an MCP server (20m)
 
@@ -299,7 +299,7 @@ git clone https://github.com/pushkarnk/spring-ai-chatclient.git && cd spring-ai-
 ```
 
 #### 3.1.3 Update the LLM configuration
-Run `qwen3 status` and note the `openai-endpoint` and `model.name`:
+Run `qwen3 status` and note the `entrypoints.openai.endpoint` and `model.name`:
 ```
 $ qwen3 status
 engine: cpu
