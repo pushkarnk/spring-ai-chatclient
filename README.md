@@ -1,7 +1,13 @@
 # Workshop: Building MCP Applications with Spring AI
 
 ## 1 Setup installations (30m)
-This section has detailed setup instructions for Ubuntu, Debian, Fedora, Windows and macOS. For the Linux flavors, it is recommended that this demo be implemented on bare-metal. For Windows and macOS, an Ubuntu VM (`multipass`) should be used.
+This section has detailed setup instructions for Ubuntu, Debian, Fedora, Windows and macOS. For the Linux flavors, it is recommended that this demo be implemented on bare-metal. With bare metal the local LLM is likely to use the available GPU. For Windows and macOS, an Ubuntu VM (`multipass`) should be used.
+
+Resource requirements (from your laptop):
+- A total RAM of 16GiB or more
+- A total free disk space of 36 GiB
+- 4 CPU cores
+- An internet connection
 
 ### 1.1 Ubuntu (bare-metal)
 #### 1.1.1 Install node and npm
