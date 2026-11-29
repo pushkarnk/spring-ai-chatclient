@@ -8,6 +8,7 @@ Resource requirements (from your laptop):
 - A total free disk space of 36 GiB
 - 4 CPU cores
 - An internet connection
+- A GPU is good-to-have if you are running on bare-metal, but not a necessity
 
 ### 1.1 Ubuntu (bare-metal)
 #### 1.1.1 Install node and npm
@@ -234,12 +235,12 @@ Run the application using gradle:
 ```
 ./gradlew bootRun
 ```
-#### 2.3.2 Note the IP address of the VM
-In a new terminal window, issue the following command:
-```
-multipass info mcp-demo | grep "IP"
-```
-Note the IPv4 address echo'd above.
+#### 2.3.2 Find the IP address of the target instance
+ - If you are running the demo in a VM, open a new terminal window and issue the following command:
+   ```
+   multipass info mcp-demo | grep "IP"
+   ```
+ - If you are running on bare-metal, please use the loopback IPv4 address `127.0.0.1`
 
 #### 2.3.2 Test using MCP Inspector
 In the same window, issue the following command:
@@ -276,17 +277,18 @@ Do this in a new terminal window. Please ensure the MCP server application is ru
 
 ### 3.1 Testing an existing chat-client application without MCP
 
-#### 3.1.1 Shell into the VM
+#### 3.1.1 Shell into the VM (Windows/macOS only)
+If you are working inside an Ubuntu VM, please access a new shell from the new terminal window:
 ```
 multipass shell mcp-demo
 ```
 
-#### 3.1.1 Clone an existing Spring AI chat-client application
+#### 3.1.2 Clone an existing Spring AI chat-client application
 ```
 git clone https://github.com/pushkarnk/spring-ai-chatclient.git && cd spring-ai-chatclient
 ```
 
-#### 3.1.2 Update the LLM configuration
+#### 3.1.3 Update the LLM configuration
 Run `qwen3 status` and note the `openai-endpoint` and `model.name`:
 ```
 $ qwen3 status
