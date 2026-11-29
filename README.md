@@ -1,59 +1,56 @@
 # Workshop: Building MCP Applications with Spring AI
 
-## 1 Setup (30m)
-### 1.1 Install multipass
-#### 1.1.1 Ubuntu
-On Ubuntu `multipass` may be installed as a snap:
-```
-sudo snap install multipass
-```
+## 1 Setup installations (30m)
+### 1.1 Ubuntu (bare-metal)
+#### 1.1.1 node and npm
+#### 1.1.2 OpenJDK 21
 
-#### 1.1.2 Debian
+### 1.2 Debian (bare-metal)
+#### 1.2.1 Install snapd
 Install snapd using instructions [here](https://snapcraft.io/docs/tutorials/install-the-daemon/debian/#tutorials-install-the-daemon-debian).
 ```
 sudo apt update
 sudo apt install snapd
 ```
-Then install the `multipass` snap:
-```
-sudo snap install multipass
-```
+#### 1.2.2 node and npm
+#### 1.2.3 OpenJDK 21
 
-#### 1.1.3 Fedora/RHEL
-Please follow the instructions at [here](https://snapcraft.io/install/multipass/fedora) to enabled `snapd` and install multipass
-as a snap:
-
+### 1.3 Fedora/RHEL (bare-metal)
+#### 1.3.1 Install snapd
 ```
 sudo dnf install snapd
 sudo ln -s /var/lib/snapd/snap /snap
-sudo snap install multipass
+export PATH=$PATH:/snap/bin
 ```
-#### 1.1.4 Windows
-Download [multipass-1.17.1+win-win64.msi](https://github.com/canonical/multipass/releases/download/v1.17.2/multipass-1.17.2+win-win64.msi) from the Multipass [releases page](https://github.com/canonical/multipass/releases/latest). 
-Run the installer (administrator rights required). Open a new terminal afterwards, so that multipass is on your PATH.
+#### 1.2.2 node and npm
+#### 1.2.3 OpenJDK 21
 
-#### 1.1.5 macOS
-Download [multipass-1.17.1+mac-Darwin.pkg](https://github.com/canonical/multipass/releases/download/v1.17.2/multipass-1.17.2+mac-Darwin.pkg) from the Multipass [releases page](https://github.com/canonical/multipass/releases/latest) and run the installer package.
+### 1.4 Windows (Ubuntu VM)
+#### 1.4.1 node and npm
 
-### 1.2 Install nodejs and npm
-#### 1.1.1 Ubuntu
-#### 1.1.2 Debian
-#### 1.1.3 Fedora/RHEL
-#### 1.1.4 Windows
-#### 1.1.5 macOS
+### 1.4.2 multipass
+Download [multipass-1.17.1+win-win64.msi](https://github.com/canonical/multipass/releases/download/v1.17.2/multipass-1.17.2+win-win64.msi) from the Multipass [releases page](https://github.com/canonical/multipass/releases/latest). Run the installer (administrator rights required). Open a new terminal afterwards, so that multipass is on your PATH.
 
-### 1.3 Preparing an Ubuntu 26.04 virtual machine
-#### 1.3.1 Launch a multipass VM
+Then launch a `multipass` Ubuntu 26.04 VM:
 ```
 multipass launch 26.04 --cpus 4 --memory 10G --disk 36G --name mcp-demo
 multipass shell mcp-demo
 ```
 
-#### 1.3.2 Install OpenJDK 21
+#### 1.5 macOS (Ubuntu VM)
+#### 1.5.1 node and npm
+
+#### 1.5.2 multipass
+Download [multipass-1.17.1+mac-Darwin.pkg](https://github.com/canonical/multipass/releases/download/v1.17.2/multipass-1.17.2+mac-Darwin.pkg) from the Multipass [releases page](https://github.com/canonical/multipass/releases/latest) and run the installer package.
+
+Then launch a `multipass` Ubuntu 26.04 VM:
 ```
-sudo apt update
-sudo apt install openjdk-21-jdk-headless
+multipass launch 26.04 --cpus 4 --memory 10G --disk 36G --name mcp-demo
+multipass shell mcp-demo
 ```
+
+### 1.3 Installing the qwen3 and devpack-for-spring snaps
+
 #### 1.3.3 Install devpack-for-spring
 ```
 sudo snap install devpack-for-spring --classic
