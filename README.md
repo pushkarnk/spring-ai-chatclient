@@ -12,16 +12,17 @@ Resource requirements (from your laptop):
 
 ### 1.1 Ubuntu (bare-metal)
 #### 1.1.1 Install node and npm
+The MCP Inspector needs nodejs 22 and above:
 ```
-sudo apt update
-sudo apt install -y nodejs npm
-```
-#### 1.1.2 Install openjdk-21
-```
-sudo apt install openjdk-21-jdk-headless -y
+snap install node --classic --channel=22/stable
 ```
 
-Next, jump to [snap installation](#13-install-the-needed-snaps) section.
+#### 1.1.2 Install openjdk-21
+```
+sudo apt update && sudo apt install openjdk-21-jdk-headless -y
+```
+
+Next, jump to [snap installation](#16-install-the-needed-snaps) section.
 
 ### 1.2 Debian (bare-metal)
 #### 1.2.1 Install snapd
@@ -32,13 +33,13 @@ sudo apt install snapd
 ```
 #### 1.2.2 Install node and npm
 ```
-sudo apt install -y nodejs npm
+snap install node --classic --channel=22/stable
 ```
 #### 1.2.3 Install openjdk-21
 ```
 sudo apt install -y openjdk-21-jdk-headless
 ```
-Jump to [snap installation](#13-install-the-needed-snaps) section.
+Jump to [snap installation](#16-install-the-needed-snaps) section.
 
 ### 1.3 Fedora/RHEL (bare-metal)
 #### 1.3.1 Install snapd
@@ -47,25 +48,51 @@ sudo dnf install snapd
 sudo ln -s /var/lib/snapd/snap /snap
 export PATH=$PATH:/snap/bin
 ```
-#### 1.2.2 Install node and npm
+#### 1.3.2 Install node and npm
 ```
-sudo dnf install -y nodejs npm
+snap install node --classic --channel=22/stable
 ```
-#### 1.2.3 Install OpenJDK 21
+#### 1.3.3 Install OpenJDK 21
 ```
 sudo dnf install adoptium-temurin-java-repository
 sudo fedora-third-party enable
 sudo dnf install temurin-21-jdk
 ```
-Jump to [snap installation](#13-install-the-needed-snaps) section.
+Jump to [snap installation](#16-install-the-needed-snaps) section.
 
 ### 1.4 Windows (Ubuntu VM)
 #### 1.4.1 Install node and npm
+Please ensure you install nodejs 22+.
 ```
 winget install OpenJS.NodeJS.LTS
 ```
 #### 1.4.2 Install multipass
 Download [multipass-1.17.1+win-win64.msi](https://github.com/canonical/multipass/releases/download/v1.17.2/multipass-1.17.2+win-win64.msi) from the Multipass [releases page](https://github.com/canonical/multipass/releases/latest). Run the installer (administrator rights required). Open a new terminal afterwards, so that multipass is on your PATH.
+
+Then launch a `multipass` Ubuntu 26.04 VM:
+```
+multipass launch 26.04 --cpus 4 --memory 12G --disk 36G --name mcp-demo
+multipass shell mcp-demo
+```
+You are now logged into an Ubuntu 26.04 VM. **The rest of the instructions should be implemented within this VM.**
+
+#### 1.4.3 Install openjdk-21
+Inside the Ubuntu VM, run these commands:
+```
+sudo apt update
+sudo apt install -y openjdk-21-jdk-headless
+```
+
+Jump to [snap installation](#16-install-the-needed-snaps) section.
+
+### 1.5 macOS (Ubuntu VM)
+#### 1.5.1 Install node and npm
+Please ensure you install nodejs 22+.
+```
+brew install node
+```
+#### 1.5.2 Install multipass
+Download [multipass-1.17.1+mac-Darwin.pkg](https://github.com/canonical/multipass/releases/download/v1.17.2/multipass-1.17.2+mac-Darwin.pkg) from the Multipass [releases page](https://github.com/canonical/multipass/releases/latest) and run the installer package.
 
 Then launch a `multipass` Ubuntu 26.04 VM:
 ```
@@ -80,31 +107,7 @@ Inside the Ubuntu VM, run these commands:
 sudo apt update
 sudo apt install -y openjdk-21-jdk-headless
 ```
-
-Jump to [snap installation](#13-install-the-needed-snaps) section.
-
-### 1.5 macOS (Ubuntu VM)
-#### 1.5.1 Install node and npm
-```
-brew install node
-```
-#### 1.5.2 Install multipass
-Download [multipass-1.17.1+mac-Darwin.pkg](https://github.com/canonical/multipass/releases/download/v1.17.2/multipass-1.17.2+mac-Darwin.pkg) from the Multipass [releases page](https://github.com/canonical/multipass/releases/latest) and run the installer package.
-
-Then launch a `multipass` Ubuntu 26.04 VM:
-```
-multipass launch 26.04 --cpus 4 --memory 10G --disk 36G --name mcp-demo
-multipass shell mcp-demo
-```
-You are now logged into an Ubuntu 26.04 VM. **The rest of the instructions should be implemented within this VM.**
-
-#### 1.5.3 Install openjdk-21
-Inside the Ubuntu VM, run these commands:
-```
-sudo apt update
-sudo apt install -y openjdk-21-jdk-headless
-```
-Jump to [snap installation](#13-install-the-needed-snaps) section.
+Jump to [snap installation](#16-install-the-needed-snaps) section.
 
 ### 1.6 Install the needed snaps
 This section is common to all the operating systems. If you are on Windows or macOS, please ensure you have shell'd into the Ubuntu VM we created.
@@ -243,7 +246,7 @@ Run the application using gradle:
  - If you are running on bare-metal, please use the loopback IPv4 address `127.0.0.1`
 
 #### 2.3.2 Test using MCP Inspector
-In the same window, issue the following command:
+In a new terminal on your **host**, issue the following command:
 ```
 npx @modelcontextprotocol/inspector
 ```
@@ -350,6 +353,8 @@ implementation 'org.springframework.ai:spring-ai-starter-mcp-client'
 #### 3.2.3 Provide a ToolCallbackProvider to the ChatClient
 Update `src/main/java/demo/chatclient/DemoChatService.java` to the following code:
 ```
+package demo.chatclient;
+
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.stereotype.Service;
