@@ -82,6 +82,7 @@ multipass shell mcp-demo
 ```
 You are now logged into an Ubuntu 26.04 VM. **The rest of the instructions should be implemented within this VM.**
 
+**Note**: As an alternative to multipass, you also create an Ubuntu 26.04 VM using VirtualBox. Follow [this video](https://www.youtube.com/watch?v=sBWTqVPB2MM).
 #### 1.4.3 Install openjdk-21
 Inside the Ubuntu VM, run these commands:
 ```
@@ -98,6 +99,7 @@ Please ensure you install nodejs 22+.
 brew install node
 ```
 #### 1.5.2 Install multipass
+
 Download [multipass-1.17.2+mac-Darwin.pkg](https://github.com/canonical/multipass/releases/download/v1.17.2/multipass-1.17.2+mac-Darwin.pkg) from the Multipass [releases page](https://github.com/canonical/multipass/releases/latest) and run the installer package.
 
 Then launch a `multipass` Ubuntu 26.04 VM:
@@ -106,6 +108,8 @@ multipass launch 26.04 --cpus 4 --memory 12G --disk 36G --name mcp-demo
 multipass shell mcp-demo
 ```
 You are now logged into an Ubuntu 26.04 VM. **The rest of the instructions should be implemented within this VM.**
+
+**Note**: As an alternative to multipass, you also create an Ubuntu 26.04 VM using VirtualBox. Follow [this video](https://youtu.be/BFHMtfBWFAU?si=izQg-9X_uf-Z8Pd-).
 
 #### 1.5.3 Install openjdk-21
 Inside the Ubuntu VM, run these commands:
